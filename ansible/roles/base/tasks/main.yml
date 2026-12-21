@@ -1,0 +1,20 @@
+---
+- name: Validate Ubuntu lab VM
+  ansible.builtin.assert:
+    that:
+      - ansible_distribution == "Ubuntu"
+      - ansible_distribution_version is version("24.04", ">=")
+      - ansible_architecture in ["x86_64", "aarch64"]
+
+- name: Install distribution packages
+  ansible.builtin.apt:
+    name: [ca-certificates, curl, openssh-server, ufw, python3-requests, docker.io]
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Enable Docker service
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
