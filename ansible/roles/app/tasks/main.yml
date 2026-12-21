@@ -25,6 +25,7 @@
   ansible.builtin.uri:
     url: "http://127.0.0.1:{{ app_host_port }}/health"
     return_content: true
+    use_proxy: false
   register: app_health
   retries: 15
   delay: 2

@@ -153,4 +153,4 @@ jobs:
       - name: Check through Nginx
         run: |
           test -n "$VM_HOST"
-          curl --fail --silent --show-error --max-time 10 "http://$VM_HOST/health"
+          curl --noproxy "$VM_HOST" --fail --silent --show-error --max-time 10 "http://$VM_HOST/health"
