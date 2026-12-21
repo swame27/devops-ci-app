@@ -1,0 +1,6 @@
+---
+app_image: "ghcr.io/swame27/devops-ci-app"
+app_tag: "3595010e833736937e186f2346fc1f7a3a6ebc82"
+app_container_name: "devops-ci-app"
+app_host_port: 5000
+app_internal_port: 5000
